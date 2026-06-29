@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host Login - Rovva Host</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/pages/host-common.css" rel="stylesheet">
+</head>
+<body>
+  <div class="page-public">
+    <div data-include="../../components/common/header-public.html" data-include-type="public" data-active-auth="login"></div>
+
+    <main class="page-main p-0">
+      <div class="auth-split card-rovva overflow-hidden">
+        <section class="auth-split__hero" aria-label="Giới thiệu Host">
+          <img src="https://placehold.co/688x775" alt="">
+          <div class="auth-split__hero-overlay">
+            <h1 class="h3 fw-semibold mb-2">Gia nhập cộng đồng Host tinh hoa</h1>
+            <p class="mb-0 opacity-90">Quản lý bất động sản của bạn một cách chuyên nghiệp và hiệu quả nhất với Smart Stay.</p>
+          </div>
+        </section>
+
+        <section class="auth-split__form" aria-label="Đăng nhập Host">
+          <form class="auth-form" action="#" method="post">
+            <header class="mb-4">
+              <h1 class="auth-form__title">Chào mừng trở lại, Host</h1>
+              <p class="auth-form__subtitle mb-0">Vui lòng nhập thông tin để quản lý chỗ nghỉ của bạn.</p>
+            </header>
+
+            <div class="d-flex flex-column gap-3 mb-4">
+              <div>
+                <label class="form-label" for="login-email">Email hoặc Tên đăng nhập</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-0"><i class="bi bi-envelope text-muted"></i></span>
+                  <input type="text" class="form-control form-control-lg bg-light border-0" id="login-email" value="host@smartstay.vn" placeholder="Email hoặc tên đăng nhập">
+                </div>
+              </div>
+              <div>
+                <label class="form-label" for="login-password">Mật khẩu</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-0"><i class="bi bi-lock text-muted"></i></span>
+                  <input type="password" class="form-control form-control-lg bg-light border-0" id="login-password" value="password" placeholder="Mật khẩu">
+                  <button type="button" class="btn btn-light border-0" aria-label="Hiện mật khẩu"><i class="bi bi-eye text-muted"></i></button>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="remember-me">
+                  <label class="form-check-label" for="remember-me">Ghi nhớ tôi</label>
+                </div>
+                <a href="#" class="text-highlight">Quên mật khẩu?</a>
+              </div>
+              <button type="submit" class="btn btn-rovva-primary btn-lg w-100 d-flex align-items-center justify-content-center gap-2">
+                Đăng nhập <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+
+            <div class="auth-form__divider"><span>hoặc</span></div>
+
+            <div class="auth-oauth mb-4">
+              <button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-2">
+                <img src="https://placehold.co/24x24" alt="" width="24" height="24"> Google
+              </button>
+              <button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-2">
+                <i class="bi bi-apple"></i> Apple
+              </button>
+            </div>
+
+            <p class="text-center mb-0">
+              Bạn chưa có tài khoản? <a href="host_registration.html" class="text-highlight fw-bold">Đăng ký ngay</a>
+            </p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <div data-include="../../components/common/footer.html"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/modules/component-loader.js"></script>
+  <script src="../../js/modules/navigation.js"></script>
+  <script src="../../js/modules/modals.js"></script>
+  <script src="../../js/modules/dropdowns.js"></script>
+  <script src="../../js/main.js"></script>
+</body>
+</html>

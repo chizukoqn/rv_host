@@ -1,415 +1,149 @@
-<div style="width: 1440px; background: linear-gradient(0deg, white 0%, white 100%), white; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-  <div style="width: 1440px; height: 84px; position: relative; background: linear-gradient(0deg, white 0%, white 100%); box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25)">
-    <img style="width: 144px; height: 46px; left: 21px; top: 19px; position: absolute" src="https://placehold.co/144x46" />
-    <div style="width: 67px; height: 83px; padding: 10px; left: 1200px; top: 1px; position: absolute; background: white; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
-      <div style="padding: 8px; position: relative; border-radius: 9999px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-        <div style="justify-content: center; align-items: flex-start; display: inline-flex">
-          <div style="width: 16px; height: 20px; background: var(--black-blue, #0F294D)"></div>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dispute List - Rovva Host</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../../../css/main.css" rel="stylesheet">
+  <link href="../../../css/pages/host-common.css" rel="stylesheet">
+</head>
+<body>
+  <div class="page-host">
+    <div data-include="../../../components/common/header.html" data-include-type="host" data-active-nav="disputes"></div>
+
+    <main class="page-main">
+      <header class="page-header">
+        <div>
+          <h1 class="font-heading-xl mb-2">Quản lý Tranh chấp</h1>
+          <p class="text-muted mb-0 page-header__subtitle">Theo dõi và giải quyết các khiếu nại giữa khách hàng và chủ nhà. Đảm bảo trải nghiệm tốt nhất thông qua quy trình xử lý minh bạch và công bằng.</p>
         </div>
-        <div style="width: 8px; height: 8px; left: 16.01px; top: 8px; position: absolute; background: #BA1A1A; border-radius: 9999px"></div>
-      </div>
-    </div>
-    <div style="width: 173px; height: 83px; left: 1267px; top: 1px; position: absolute; background: white">
-      <div style="width: 158.30px; padding-left: 16px; left: 7px; top: 21.50px; position: absolute; justify-content: center; align-items: center; gap: 12px; display: inline-flex">
-        <div style="width: 90.30px; height: 31.19px; position: relative">
-          <div style="width: 90.30px; padding-bottom: 0.80px; left: 0px; top: 7.09px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: flex-end; display: inline-flex">
-            <div style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: var(--black-blue, #0F294D); font-size: 14px; font-family: Inter; font-weight: 600; line-height: 16.80px; word-wrap: break-word">Văn Quản Gia</div>
+      </header>
+
+      <section class="page-section filter-card" aria-label="Bộ lọc tranh chấp">
+        <nav class="pill-tabs" aria-label="Lọc theo trạng thái" data-tab-group>
+          <button type="button" class="pill-tabs__btn active" data-tab>Tất cả</button>
+          <button type="button" class="pill-tabs__btn" data-tab>Đang xử lý</button>
+          <button type="button" class="pill-tabs__btn" data-tab>Cần phản hồi <span class="pill-tabs__badge">1</span></button>
+          <button type="button" class="pill-tabs__btn" data-tab>Đã giải quyết</button>
+        </nav>
+
+        <div class="filter-bar mb-4">
+          <div class="filter-bar__field filter-bar__field--wide">
+            <label class="filter-bar__label" for="dispute-search">Tìm kiếm</label>
+            <div class="filter-bar__input-wrap">
+              <i class="bi bi-search filter-bar__icon" aria-hidden="true"></i>
+              <input type="search" class="form-control" id="dispute-search" placeholder="Mã TC, Booking, Tên khách...">
+            </div>
           </div>
         </div>
-        <img style="width: 40px; height: 40px; position: relative; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05); border-radius: 9999px; border: 2px #DBE1FF solid" src="https://placehold.co/40x40" />
-      </div>
-    </div>
-    <div style="padding-left: 94px; padding-right: 94px; left: 137.50px; top: 1px; position: absolute; justify-content: flex-start; align-items: center; gap: 4px; display: inline-flex">
-      <div style="padding-left: 20px; padding-right: 20px; padding-top: 4px; padding-bottom: 4px; background: white; justify-content: center; align-items: center; display: flex">
-        <div style="text-align: center; color: var(--black-blue, #0F294D); font-size: 16px; font-family: Inter; font-weight: 700; line-height: 28px; word-wrap: break-word">Tổng quan</div>
-      </div>
-      <div style="padding-left: 20px; padding-right: 20px; padding-top: 4px; padding-bottom: 4px; background: white; justify-content: center; align-items: center; gap: 10px; display: flex">
-        <div style="text-align: center; color: var(--black-blue, #0F294D); font-size: 16px; font-family: Inter; font-weight: 700; line-height: 28px; word-wrap: break-word">Quản lý CSLT</div>
-      </div>
-      <div style="padding-left: 20px; padding-right: 20px; padding-top: 4px; padding-bottom: 4px; background: white; justify-content: center; align-items: center; gap: 10px; display: flex">
-        <div style="text-align: center; color: var(--black-blue, #0F294D); font-size: 16px; font-family: Inter; font-weight: 700; line-height: 28px; word-wrap: break-word">Quản lý booking</div>
-      </div>
-      <div style="padding-left: 20px; padding-right: 20px; padding-top: 4px; padding-bottom: 4px; background: white; justify-content: center; align-items: center; gap: 10px; display: flex">
-        <div style="text-align: center; color: var(--black-blue, #0F294D); font-size: 16px; font-family: Inter; font-weight: 700; line-height: 28px; word-wrap: break-word">Báo cáo</div>
-      </div>
-      <div style="padding-left: 20px; padding-right: 20px; padding-top: 4px; padding-bottom: 4px; background: white; border-bottom: 2px var(--hightlight, #0058BE) solid; justify-content: center; align-items: center; gap: 10px; display: flex">
-        <div style="text-align: center; color: var(--hightlight, #0058BE); font-size: 16px; font-family: Inter; font-weight: 700; line-height: 28px; word-wrap: break-word">Tranh chấp</div>
-      </div>
-      <div style="height: 83px; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; background: white; justify-content: center; align-items: center; gap: 10px; display: flex">
-        <div style="text-align: center; color: #0F294D; font-size: 16px; font-family: Inter; font-weight: 700; line-height: 28px; word-wrap: break-word">Thanh toán</div>
-      </div>
-      <div style="height: 83px; padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; background: white; justify-content: center; align-items: center; gap: 10px; display: flex">
-        <div style="text-align: center; color: #0F294D; font-size: 16px; font-family: Inter; font-weight: 700; line-height: 28px; word-wrap: break-word">Tin nhắn</div>
-      </div>
-    </div>
+
+        <div class="filter-bar mb-0">
+          <div class="filter-bar__field">
+            <label class="filter-bar__label" for="dispute-time">Thời gian</label>
+            <select class="form-select" id="dispute-time">
+              <option selected>Tháng này</option>
+            </select>
+          </div>
+          <div class="filter-bar__field">
+            <label class="filter-bar__label" for="dispute-property">Cơ sở lưu trú (CSLT)</label>
+            <select class="form-select" id="dispute-property">
+              <option selected>Tất cả CSLT</option>
+            </select>
+          </div>
+          <div class="filter-bar__field">
+            <label class="filter-bar__label" for="dispute-room">Phòng</label>
+            <select class="form-select" id="dispute-room">
+              <option selected>Tất cả phòng</option>
+            </select>
+          </div>
+          <div class="filter-bar__field d-flex align-items-end gap-2">
+            <button type="button" class="btn btn-rovva-primary">Áp dụng</button>
+            <button type="button" class="btn btn-outline-secondary">Đặt lại</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section data-table-card" aria-label="Danh sách tranh chấp">
+        <div class="table-responsive">
+          <table class="table table-rovva table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Mã TC</th>
+                <th>Booking</th>
+                <th>CSLT &amp; Phòng</th>
+                <th>Khách hàng</th>
+                <th>Ngày tạo</th>
+                <th>Trạng thái</th>
+                <th class="text-center-col">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#" class="cell-link">#TC-2026-089</a></td>
+                <td><a href="#" class="cell-link">#RV12340</a></td>
+                <td>Ocean Breeze<span class="cell-sub">Studio 05</span></td>
+                <td>Lê Hoàng C</td>
+                <td>14/06/2026</td>
+                <td><span class="badge-rovva badge-rovva--danger"><span class="badge-rovva__dot" style="background:var(--rovva-error)"></span>Cần phản hồi</span></td>
+                <td class="text-center-col"><a href="dispute-detail.html" class="btn btn-sm btn-rovva-primary">Chi tiết</a></td>
+              </tr>
+              <tr>
+                <td><a href="#" class="cell-link">#TC-2024-087</a></td>
+                <td><a href="#" class="cell-link">#RV12370</a></td>
+                <td>Urban Studio<span class="cell-sub">Studio Standard A1</span></td>
+                <td>Trần Minh</td>
+                <td>12/05/2024</td>
+                <td><span class="badge-rovva badge-rovva--primary"><span class="badge-rovva__dot bg-highlight"></span>Đang xử lý</span></td>
+                <td class="text-center-col"><a href="dispute-detail.html" class="btn btn-sm btn-outline-secondary">Chi tiết</a></td>
+              </tr>
+              <tr>
+                <td><a href="#" class="cell-link">#TC-2024-082</a></td>
+                <td><a href="#" class="cell-link">#RV12360</a></td>
+                <td>Mountain Retreat<span class="cell-sub">Bungalow View Núi</span></td>
+                <td>Lê Thu</td>
+                <td>08/05/2024</td>
+                <td><span class="badge-rovva badge-rovva--success"><span class="badge-rovva__dot" style="background:var(--rovva-success)"></span>Đã giải quyết</span></td>
+                <td class="text-center-col"><a href="dispute-detail.html" class="btn btn-sm btn-outline-secondary">Chi tiết</a></td>
+              </tr>
+              <tr>
+                <td><a href="#" class="cell-link">#TC-2024-075</a></td>
+                <td><a href="#" class="cell-link">#RV12350</a></td>
+                <td>Lakeside Villa<span class="cell-sub">Phòng Đôi 102</span></td>
+                <td>Vũ Tuấn</td>
+                <td>01/05/2024</td>
+                <td><span class="badge-rovva badge-rovva--success"><span class="badge-rovva__dot" style="background:var(--rovva-success)"></span>Đã giải quyết</span></td>
+                <td class="text-center-col"><a href="dispute-detail.html" class="btn btn-sm btn-outline-secondary">Chi tiết</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <footer class="table-footer">
+          <p class="table-footer__info mb-0">Hiển thị 1-4 trên tổng số 24 tranh chấp</p>
+          <nav aria-label="Phân trang tranh chấp">
+            <ul class="pagination-rovva">
+              <li class="pagination-rovva__item disabled"><a class="page-link" href="#" aria-label="Trang trước"><i class="bi bi-chevron-left"></i></a></li>
+              <li class="pagination-rovva__item active"><a class="page-link" href="#">1</a></li>
+              <li class="pagination-rovva__item"><a class="page-link" href="#">2</a></li>
+              <li class="pagination-rovva__item"><a class="page-link" href="#">3</a></li>
+              <li class="pagination-rovva__ellipsis" aria-hidden="true">...</li>
+              <li class="pagination-rovva__item"><a class="page-link" href="#">6</a></li>
+              <li class="pagination-rovva__item"><a class="page-link" href="#" aria-label="Trang sau"><i class="bi bi-chevron-right"></i></a></li>
+            </ul>
+          </nav>
+        </footer>
+      </section>
+    </main>
+
+    <div data-include="../../../components/common/footer.html"></div>
   </div>
-  <div style="align-self: stretch; padding: 32px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; display: flex">
-    <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: flex">
-      <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-        <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: var(--black-blue, #0F294D); font-size: 40px; font-family: Inter; font-weight: 700; line-height: 48px; word-wrap: break-word">Quản lý Tranh chấp</div>
-      </div>
-      <div style="width: 672px; max-width: 672px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-        <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">Theo dõi và giải quyết các khiếu nại giữa khách hàng và chủ nhà. Đảm bảo trải nghiệm tốt nhất thông qua quy trình xử lý minh bạch và công bằng.</div>
-      </div>
-    </div>
-    <div style="align-self: stretch; padding: 24px; background: white; box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05); border-radius: 12px; outline: 1px rgba(195, 198, 214, 0.30) solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex">
-      <div style="align-self: stretch; padding-bottom: 16px; border-bottom: 1px rgba(195, 198, 214, 0.50) solid; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
-        <div style="padding-left: 20px; padding-right: 20px; padding-top: 8px; padding-bottom: 8px; position: relative; background: #003EAB; border-radius: 9999px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-          <div style="width: 87.17px; height: 40px; left: 0px; top: 0px; position: absolute; background: rgba(255, 255, 255, 0); box-shadow: 0px 2px 4px -2px rgba(0, 0, 0, 0.10), 0px 4px 6px -1px rgba(0, 0, 0, 0.10); border-radius: 9999px"></div>
-          <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">Tất cả</div>
-        </div>
-        <div style="padding-left: 20px; padding-right: 20px; padding-top: 8px; padding-bottom: 8px; border-radius: 9999px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-          <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">Đang xử lý</div>
-        </div>
-        <div style="padding-left: 20px; padding-right: 20px; padding-top: 8px; padding-bottom: 8px; border-radius: 9999px; justify-content: flex-start; align-items: center; gap: 8px; display: flex">
-          <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">Cần phản hồi</div>
-          <div style="width: 20px; height: 20px; padding-top: 2px; padding-bottom: 3px; background: #BA1A1A; border-radius: 9999px; justify-content: center; align-items: center; display: flex">
-            <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 10px; font-family: Inter; font-weight: 400; line-height: 15px; word-wrap: break-word">1</div>
-          </div>
-        </div>
-        <div style="padding-left: 20px; padding-right: 20px; padding-top: 8px; padding-bottom: 8px; border-radius: 9999px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-          <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">Đã giải quyết</div>
-        </div>
-      </div>
-      <div style="align-self: stretch; justify-content: center; align-items: flex-start; gap: 16px; display: inline-flex">
-        <div style="flex: 1 1 0; position: relative; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-          <div style="align-self: stretch; padding-top: 14px; padding-bottom: 14px; padding-left: 40px; padding-right: 16px; background: var(--Backgrounds-Primary, white); overflow: hidden; border-radius: 8px; outline: 1px #C3C6D6 solid; outline-offset: -1px; justify-content: center; align-items: flex-start; display: inline-flex">
-            <div style="flex: 1 1 0; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-              <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #6B7280; font-size: 14px; font-family: Inter; font-weight: 400; word-wrap: break-word">Mã TC, Booking, Tên khách...</div>
-            </div>
-          </div>
-          <div style="height: 24px; left: 12px; top: 11.50px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-            <div style="width: 18px; height: 18px; background: #737685"></div>
-          </div>
-        </div>
-      </div>
-      <div style="align-self: stretch; justify-content: center; align-items: flex-end; gap: 16px; display: inline-flex">
-        <div style="flex: 1 1 0; height: 57.39px; min-width: 140px; position: relative">
-          <div style="width: 320px; left: 0px; top: -1px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #737685; font-size: 12px; font-family: Inter; font-weight: 500; line-height: 14.40px; word-wrap: break-word">Thời gian</div>
-          </div>
-          <div style="width: 320px; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; left: 0px; top: 18.39px; position: absolute; background: white; border-radius: 8px; outline: 1px #C3C6D6 solid; outline-offset: -1px; justify-content: space-between; align-items: center; display: inline-flex">
-            <div style="flex: 1 1 0; justify-content: flex-start; align-items: flex-start; display: flex">
-              <div style="width: 166px; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">Tháng này</div>
-            </div>
-            <div style="overflow: hidden; flex-direction: column; justify-content: center; align-items: flex-start; display: inline-flex">
-              <div style="width: 21px; height: 21px; position: relative; overflow: hidden">
-                <div style="width: 8.40px; height: 4.20px; left: 6.30px; top: 8.40px; position: absolute; outline: 1.57px #6B7280 solid; outline-offset: -0.79px"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="flex: 1 1 0; height: 57.39px; min-width: 200px; position: relative">
-          <div style="width: 320px; left: 0px; top: -1px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #737685; font-size: 12px; font-family: Inter; font-weight: 500; line-height: 14.40px; word-wrap: break-word">Cơ sở lưu trú (CSLT)</div>
-          </div>
-          <div style="width: 320px; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; left: 0px; top: 18.39px; position: absolute; background: white; border-radius: 8px; outline: 1px #C3C6D6 solid; outline-offset: -1px; justify-content: flex-start; align-items: center; display: inline-flex">
-            <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-              <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">Tất cả CSLT</div>
-            </div>
-            <div style="overflow: hidden; flex-direction: column; justify-content: center; align-items: flex-start; display: inline-flex">
-              <div style="width: 21px; height: 21px; position: relative; overflow: hidden">
-                <div style="width: 8.40px; height: 4.20px; left: 6.30px; top: 8.40px; position: absolute; outline: 1.57px #6B7280 solid; outline-offset: -0.79px"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="flex: 1 1 0; height: 57.39px; min-width: 160px; position: relative">
-          <div style="width: 320px; left: 0px; top: -1px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #737685; font-size: 12px; font-family: Inter; font-weight: 500; line-height: 14.40px; word-wrap: break-word">Phòng</div>
-          </div>
-          <div style="width: 320px; padding-left: 12px; padding-right: 12px; padding-top: 8px; padding-bottom: 8px; left: 0px; top: 18.39px; position: absolute; background: white; border-radius: 8px; outline: 1px #C3C6D6 solid; outline-offset: -1px; justify-content: flex-start; align-items: center; display: inline-flex">
-            <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-              <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">Tất cả phòng</div>
-            </div>
-            <div style="overflow: hidden; flex-direction: column; justify-content: center; align-items: flex-start; display: inline-flex">
-              <div style="width: 21px; height: 21px; position: relative; overflow: hidden">
-                <div style="width: 8.40px; height: 4.20px; left: 6.30px; top: 8.40px; position: absolute; outline: 1.57px #6B7280 solid; outline-offset: -0.79px"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="flex: 1 1 0; flex-direction: column; justify-content: flex-end; align-items: center; display: inline-flex">
-          <div style="padding-bottom: 2px; justify-content: flex-start; align-items: flex-start; gap: 8px; display: inline-flex">
-            <div style="padding-left: 24px; padding-right: 24px; padding-top: 8px; padding-bottom: 8px; background: #003EAB; border-radius: 8px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 16.80px; word-wrap: break-word">Áp dụng</div>
-            </div>
-            <div style="padding-left: 24px; padding-right: 24px; padding-top: 8px; padding-bottom: 8px; background: #EAE7E7; border-radius: 8px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 16.80px; word-wrap: break-word">Đặt lại</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div style="align-self: stretch; background: white; box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05); overflow: hidden; border-radius: 12px; outline: 1px rgba(195, 198, 214, 0.30) solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-      <div style="align-self: stretch; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-        <div style="align-self: stretch; background: #F0EDED; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-          <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 600; text-transform: uppercase; line-height: 16.80px; letter-spacing: 0.70px; word-wrap: break-word">MÃ TC</div>
-          </div>
-          <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 600; text-transform: uppercase; line-height: 16.80px; letter-spacing: 0.70px; word-wrap: break-word">BOOKING</div>
-          </div>
-          <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 600; text-transform: uppercase; line-height: 16.80px; letter-spacing: 0.70px; word-wrap: break-word">CSLT & PHÒNG</div>
-          </div>
-          <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 600; text-transform: uppercase; line-height: 16.80px; letter-spacing: 0.70px; word-wrap: break-word">KHÁCH HÀNG</div>
-          </div>
-          <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 600; text-transform: uppercase; line-height: 16.80px; letter-spacing: 0.70px; word-wrap: break-word">NGÀY TẠO</div>
-          </div>
-          <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 600; text-transform: uppercase; line-height: 16.80px; letter-spacing: 0.70px; word-wrap: break-word">TRẠNG THÁI</div>
-          </div>
-          <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 600; text-transform: uppercase; line-height: 16.80px; letter-spacing: 0.70px; word-wrap: break-word">THAO TÁC</div>
-          </div>
-        </div>
-        <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-          <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: flex-start; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #003EAB; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">#TC-2026-089</div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: flex-start; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #003EAB; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 16.80px; word-wrap: break-word">#RV12340</div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: flex-start; align-items: center; display: inline-flex">
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 21px; word-wrap: break-word">Ocean Breeze</div>
-              </div>
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 12px; font-family: Inter; font-weight: 500; line-height: 14.40px; word-wrap: break-word">Studio 05</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; justify-content: center; align-items: center; gap: 12px; display: inline-flex">
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-                <div style="justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">Lê Hoàng C</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: flex-start; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">14/06/2026</div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: flex-start; align-items: center; display: inline-flex">
-              <div style="padding-left: 12px; padding-right: 12px; padding-top: 4px; padding-bottom: 4px; background: #FFDAD6; border-radius: 9999px; outline: 1px rgba(186, 26, 26, 0.20) solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 4px; display: inline-flex">
-                <div style="width: 6px; height: 6px; background: #BA1A1A; border-radius: 9999px"></div>
-                <div style="justify-content: center; display: flex; flex-direction: column; color: #93000A; font-size: 12px; font-family: Inter; font-weight: 700; line-height: 18px; word-wrap: break-word">Cần phản hồi</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: flex-start; align-items: center; display: inline-flex">
-              <div style="padding-top: 8px; padding-bottom: 14px; padding-left: 8px; padding-right: 8px; border-radius: 9999px; justify-content: center; align-items: center; display: inline-flex">
-                <div style="justify-content: center; align-items: flex-start; display: flex">
-                  <div style="width: 22px; height: 15px; background: #003EAB"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div style="align-self: stretch; border-top: 1px rgba(195, 198, 214, 0.30) solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-            <div style="align-self: stretch; height: 87px; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: space-between; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #003EAB; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">#TC-2024-087</div>
-            </div>
-            <div style="align-self: stretch; height: 83px; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: space-between; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #003EAB; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 16.80px; word-wrap: break-word">#RV12370</div>
-            </div>
-            <div style="align-self: stretch; height: 86.61px; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 21px; word-wrap: break-word">Urban Studio</div>
-              </div>
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 12px; font-family: Inter; font-weight: 500; line-height: 14.40px; word-wrap: break-word">Studio Standard A1</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; justify-content: space-between; align-items: center; display: inline-flex">
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-                <div style="justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">Trần Minh</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; height: 87px; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: space-between; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">12/05/2024</div>
-            </div>
-            <div style="align-self: stretch; height: 87px; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: space-between; align-items: center; display: inline-flex">
-              <div style="padding-left: 12px; padding-right: 12px; padding-top: 4px; padding-bottom: 4px; background: rgba(77, 142, 254, 0.20); border-radius: 9999px; outline: 1px rgba(0, 90, 193, 0.20) solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 4px; display: inline-flex">
-                <div style="width: 6px; height: 6px; background: #005AC1; border-radius: 9999px"></div>
-                <div style="justify-content: center; display: flex; flex-direction: column; color: #004494; font-size: 12px; font-family: Inter; font-weight: 700; line-height: 18px; word-wrap: break-word">Đang xử lý</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; height: 78px; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: space-between; align-items: center; display: inline-flex">
-              <div style="padding-top: 8px; padding-bottom: 14px; padding-left: 8px; padding-right: 8px; border-radius: 9999px; justify-content: center; align-items: center; display: inline-flex">
-                <div style="justify-content: center; align-items: flex-start; display: flex">
-                  <div style="width: 22px; height: 15px; background: #003EAB"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div style="align-self: stretch; border-top: 1px rgba(195, 198, 214, 0.30) solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #003EAB; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">#TC-2024-082</div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #003EAB; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 16.80px; word-wrap: break-word">#RV12360</div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 21px; word-wrap: break-word">Mountain Retreat</div>
-              </div>
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 12px; font-family: Inter; font-weight: 500; line-height: 14.40px; word-wrap: break-word">Bungalow View Núi</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; justify-content: center; align-items: center; gap: 12px; display: inline-flex">
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-                <div style="justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">Lê Thu</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">08/05/2024</div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="padding-left: 12px; padding-right: 12px; padding-top: 4px; padding-bottom: 4px; background: #DCFCE7; border-radius: 9999px; outline: 1px #BBF7D0 solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 4px; display: inline-flex">
-                <div style="width: 6px; height: 6px; background: #22C55E; border-radius: 9999px"></div>
-                <div style="justify-content: center; display: flex; flex-direction: column; color: #15803D; font-size: 12px; font-family: Inter; font-weight: 700; line-height: 18px; word-wrap: break-word">Đã giải quyết</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="padding-top: 8px; padding-bottom: 14px; padding-left: 8px; padding-right: 8px; border-radius: 9999px; justify-content: center; align-items: center; display: inline-flex">
-                <div style="justify-content: center; align-items: flex-start; display: flex">
-                  <div style="width: 22px; height: 15px; background: #003EAB"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div style="align-self: stretch; border-top: 1px rgba(195, 198, 214, 0.30) solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #003EAB; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">#TC-2024-075</div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #003EAB; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 16.80px; word-wrap: break-word">#RV12350</div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                <div style="justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 600; line-height: 21px; word-wrap: break-word">Lakeside Villa</div>
-              </div>
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                <div style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 12px; font-family: Inter; font-weight: 500; line-height: 14.40px; word-wrap: break-word">Phòng Đôi 102</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; justify-content: center; align-items: center; gap: 12px; display: inline-flex">
-              <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-                <div style="justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">Vũ Tuấn</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">01/05/2024</div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="padding-left: 12px; padding-right: 12px; padding-top: 4px; padding-bottom: 4px; background: #DCFCE7; border-radius: 9999px; outline: 1px #BBF7D0 solid; outline-offset: -1px; justify-content: flex-start; align-items: center; gap: 4px; display: inline-flex">
-                <div style="width: 6px; height: 6px; background: #22C55E; border-radius: 9999px"></div>
-                <div style="justify-content: center; display: flex; flex-direction: column; color: #15803D; font-size: 12px; font-family: Inter; font-weight: 700; line-height: 18px; word-wrap: break-word">Đã giải quyết</div>
-              </div>
-            </div>
-            <div style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-              <div style="padding-top: 8px; padding-bottom: 14px; padding-left: 8px; padding-right: 8px; border-radius: 9999px; justify-content: center; align-items: center; display: inline-flex">
-                <div style="justify-content: center; align-items: flex-start; display: flex">
-                  <div style="width: 22px; height: 15px; background: #003EAB"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style="align-self: stretch; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #FCF9F8; justify-content: space-between; align-items: center; display: inline-flex">
-        <div style="flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-          <div style="justify-content: center; display: flex; flex-direction: column; color: #434654; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 21px; word-wrap: break-word">Hiển thị 1-4 trên tổng số 24 tranh chấp</div>
-        </div>
-        <div style="justify-content: flex-start; align-items: center; gap: 8px; display: flex">
-          <div style="padding-top: 8px; padding-bottom: 14px; padding-left: 8px; padding-right: 8px; opacity: 0.30; border-radius: 4px; outline: 1px #C3C6D6 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="justify-content: center; align-items: flex-start; display: inline-flex">
-              <div style="width: 7.40px; height: 12px; background: #1C1B1B"></div>
-            </div>
-          </div>
-          <div style="width: 40px; height: 40px; background: #003EAB; border-radius: 4px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">1</div>
-          </div>
-          <div style="width: 40px; height: 40px; border-radius: 4px; outline: 1px #C3C6D6 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">2</div>
-          </div>
-          <div style="width: 40px; height: 40px; border-radius: 4px; outline: 1px #C3C6D6 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">3</div>
-          </div>
-          <div style="padding-left: 8px; padding-right: 8px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-            <div style="justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">...</div>
-          </div>
-          <div style="width: 40px; height: 40px; border-radius: 4px; outline: 1px #C3C6D6 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: #1C1B1B; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">6</div>
-          </div>
-          <div style="padding-top: 8px; padding-bottom: 14px; padding-left: 8px; padding-right: 8px; border-radius: 4px; outline: 1px #C3C6D6 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: center; display: inline-flex">
-            <div style="justify-content: center; align-items: flex-start; display: inline-flex">
-              <div style="width: 7.40px; height: 12px; background: #1C1B1B"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div style="width: 1440px; background: #FAFAFA; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: center; display: flex">
-    <div style="align-self: stretch; height: 352px; position: relative; background: #5F6487; overflow: hidden">
-      <img style="width: 1478px; height: 771px; left: 0px; top: -64px; position: absolute" src="https://placehold.co/1478x771" />
-      <div style="width: 1440px; height: 368px; left: 0px; top: 0px; position: absolute; opacity: 0.90; background: #2784F0; overflow: hidden">
-        <div style="width: 1172px; height: 259px; left: 268px; top: 45px; position: absolute; background: white; overflow: hidden">
-          <img style="width: 350px; height: 112px; left: 254px; top: 22px; position: absolute" src="https://placehold.co/350x112" />
-          <div style="width: 224px; height: 32px; left: 676px; top: 99px; position: absolute; color: #0F294D; font-size: 16px; font-family: Inter; font-weight: 800; line-height: 28px; word-wrap: break-word">Liên hệ</div>
-          <div style="width: 446px; left: 708px; top: 197px; position: absolute; color: #060505; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 20px; word-wrap: break-word">The Sarus Building, 67 Nguyễn Thị Minh Khai, Bến Thành, Hồ Chí Minh 700000</div>
-          <div style="width: 18px; height: 18px; left: 680px; top: 197px; position: absolute">
-            <div style="width: 5.73px; height: 5.73px; left: 6.14px; top: 3.36px; position: absolute; background: #0F294D"></div>
-            <div style="width: 11.79px; height: 16.28px; left: 3.11px; top: 1px; position: absolute; background: #0F294D"></div>
-            <div style="width: 18px; height: 18px; left: 0px; top: 0px; position: absolute"></div>
-          </div>
-          <div style="width: 166px; height: 32px; left: 708px; top: 139px; position: absolute; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Hotline: 1900 2005</div>
-          <div style="width: 15px; height: 15px; left: 681px; top: 145px; position: absolute">
-            <div style="width: 14.40px; height: 14.08px; left: 0.42px; top: 0.69px; position: absolute; background: #0F294D"></div>
-            <div style="width: 15px; height: 15px; left: 0px; top: 0px; position: absolute"></div>
-          </div>
-          <div style="width: 188px; height: 32px; left: 708px; top: 165px; position: absolute; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Email: hellloanacea.vn</div>
-          <div style="width: 18px; height: 18px; left: 680px; top: 170px; position: absolute">
-            <div style="width: 16px; height: 12px; left: 1px; top: 3px; position: absolute; background: #0F294D"></div>
-            <div style="width: 18px; height: 18px; left: 0px; top: 0px; position: absolute"></div>
-          </div>
-          <div style="width: 100px; height: 100px; left: 159px; top: 149px; position: absolute"></div>
-        </div>
-      </div>
-      <img style="width: 644px; height: 259px; left: -122px; top: 45px; position: absolute; border-radius: 129px" src="https://placehold.co/644x259" />
-    </div>
-    <div style="height: 320px; padding-top: 24px; padding-bottom: 24px; flex-direction: column; justify-content: flex-start; align-items: center; gap: 24px; display: flex">
-      <div style="width: 1168px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-        <div style="width: 291.75px; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 3px; display: inline-flex">
-          <div style="align-self: stretch; color: #0F294D; font-size: 16px; font-family: Inter; font-weight: 800; line-height: 28px; word-wrap: break-word">Hỗ trợ  Host<br/></div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Câu hỏi thường gặp (FAQ) </div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Hướng dẫn đăng phòng</div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Hướng dẫn quản lý booking</div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Chính sách hủy & hoàn tiền</div>
-        </div>
-        <div style="width: 293.13px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-          <div style="align-self: stretch; color: #0F294D; font-size: 16px; font-family: Inter; font-weight: 800; line-height: 28px; word-wrap: break-word">Điều khoản và pháp lý<br/></div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Điều khoản dịch vụ dành cho Host</div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Chính sách bảo mật</div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Quy định nội dung & hình ảnh</div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Chính sách giải quyết tranh chấp</div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Chính sách thanh toán và giải ngân</div>
-        </div>
-        <div style="width: 216px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-          <div style="align-self: stretch; color: #0F294D; font-size: 16px; font-family: Inter; font-weight: 800; line-height: 28px; word-wrap: break-word">Tính năng<br/></div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Trợ lý AI</div>
-          <div style="width: 216px; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Gợi ý giá thông minh</div>
-        </div>
-        <div style="width: 292px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-          <div style="align-self: stretch; color: #0F294D; font-size: 16px; font-family: Inter; font-weight: 800; line-height: 28px; word-wrap: break-word">Về chúng tôi<br/></div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Giới thiệu Rovva</div>
-          <div style="align-self: stretch; color: #0F294D; font-size: 14px; font-family: Inter; font-weight: 500; line-height: 28px; word-wrap: break-word">Tin tức và Blog</div>
-        </div>
-      </div>
-      <div style="width: 1269px; height: 0px; outline: 1px #CBCCD2 solid; outline-offset: -0.50px"></div>
-      <div style="width: 780px; height: 32px; text-align: center; color: #060505; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 28px; word-wrap: break-word">Công ty TNHH Rovva Việt Nam - The Sarus Building, 67 Nguyễn Thị Minh Khai, Bến Thành, Hồ Chí Minh 700000</div>
-      <div style="width: 780px; text-align: center; color: #060505; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 28px; word-wrap: break-word">Coppyright 2025 Rovva. All right reserved</div>
-    </div>
-  </div>
-</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../../js/modules/component-loader.js"></script>
+  <script src="../../../js/modules/navigation.js"></script>
+  <script src="../../../js/modules/modals.js"></script>
+  <script src="../../../js/modules/dropdowns.js"></script>
+  <script src="../../../js/main.js"></script>
+</body>
+</html>

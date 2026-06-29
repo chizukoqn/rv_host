@@ -1,0 +1,28 @@
+.dropdown-rovva .dropdown-menu {
+  border: 1px solid var(--rovva-border);
+  border-radius: var(--rovva-radius-md);
+  box-shadow: var(--rovva-modal-shadow);
+  padding: 0.5rem 0;
+  min-width: 280px;
+}
+
+.dropdown-rovva .dropdown-item {
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  color: var(--rovva-text);
+}
+
+.dropdown-rovva .dropdown-item:hover {
+  background: var(--rovva-bg-blue);
+  color: var(--rovva-highlight);
+}
+
+.dropdown-rovva .dropdown-item.active {
+  background: var(--rovva-bg-blue);
+  color: var(--rovva-highlight);
+  font-weight: 600;
+}
+
+.dropdown-rovva .dropdown-divider {
+  border-color: var(--rovva-border);
+}

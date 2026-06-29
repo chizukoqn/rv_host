@@ -1,0 +1,378 @@
+/* Data tables, pagination, filters — shared host list pages */
+
+.filter-card {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--rovva-border);
+  border-radius: var(--rovva-radius-lg);
+  box-shadow: var(--rovva-card-shadow);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.filter-bar__field {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.filter-bar__field--wide {
+  flex: 2 1 320px;
+}
+
+.filter-bar__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--rovva-text);
+  margin-bottom: 0.25rem;
+  padding-left: 0.25rem;
+}
+
+.filter-bar__input-wrap {
+  position: relative;
+}
+
+.filter-bar__input-wrap .form-control,
+.filter-bar__input-wrap .form-select {
+  padding-left: 2.5rem;
+  border-radius: var(--rovva-radius-md);
+  border-color: var(--rovva-border);
+}
+
+.filter-bar__icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #737685;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.data-table-card {
+  background: #fff;
+  border: 1px solid var(--rovva-border);
+  border-radius: var(--rovva-radius-lg);
+  box-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.data-table-card .table-responsive {
+  margin: 0;
+}
+
+.table-rovva thead {
+  background: #f6f3f2;
+}
+
+.table-rovva tbody tr:hover {
+  background: rgba(246, 243, 242, 0.5);
+}
+
+.table-rovva .cell-sub {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--rovva-text);
+  margin-top: 0.125rem;
+}
+
+.table-rovva .cell-link {
+  color: var(--rovva-highlight-dark);
+  font-weight: 600;
+}
+
+.table-rovva .cell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.table-rovva .text-center-col {
+  text-align: center;
+}
+
+.guest-count-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background: #e5e2e1;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--rovva-text);
+}
+
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--rovva-border);
+  background: #fff;
+}
+
+.table-footer__info {
+  font-size: 0.875rem;
+  color: var(--rovva-text);
+  margin: 0;
+}
+
+.pagination-rovva {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination-rovva__item .page-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  border-radius: var(--rovva-radius-sm);
+  border: 1px solid var(--rovva-border);
+  color: var(--rovva-black);
+  font-size: 0.875rem;
+  background: #fff;
+}
+
+.pagination-rovva__item.active .page-link {
+  background: var(--rovva-highlight-dark);
+  border-color: var(--rovva-highlight-dark);
+  color: #fff;
+  font-weight: 600;
+}
+
+.pagination-rovva__item.disabled .page-link {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.pagination-rovva__ellipsis {
+  padding: 0 0.5rem;
+  color: var(--rovva-black);
+}
+
+.list-page-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 1199.98px) {
+  .list-page-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar-panel {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--rovva-border);
+  border-radius: var(--rovva-radius-lg);
+  backdrop-filter: blur(4px);
+}
+
+.sidebar-panel + .sidebar-panel,
+.sidebar-panel + .revenue-card {
+  margin-top: 1.5rem;
+}
+
+.sidebar-panel__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--rovva-black);
+  margin-bottom: 1rem;
+}
+
+.alert-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: var(--rovva-radius-md);
+  border: 1px solid;
+}
+
+.alert-note--primary {
+  background: rgba(219, 225, 255, 0.3);
+  border-color: #dbe1ff;
+}
+
+.alert-note--info {
+  background: rgba(216, 226, 255, 0.3);
+  border-color: #d8e2ff;
+}
+
+.alert-note__icon {
+  color: var(--rovva-highlight-dark);
+  font-size: 1.125rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.alert-note__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--rovva-black);
+  margin-bottom: 0.125rem;
+}
+
+.alert-note__text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--rovva-text);
+  margin: 0;
+}
+
+.revenue-card {
+  padding: 1.5rem;
+  background: var(--rovva-highlight-dark);
+  color: #fff;
+  border-radius: var(--rovva-radius-lg);
+  box-shadow: 0 8px 10px -6px rgba(0, 0, 0, 0.1), 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.revenue-card__label {
+  font-size: 1.25rem;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-bottom: 0.25rem;
+}
+
+.revenue-card__value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.revenue-card__change {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.badge-rovva--purple {
+  background: #eaddff;
+  color: #6750a4;
+}
+
+.badge-rovva--purple .badge-rovva__dot {
+  background: #6750a4;
+}
+
+.badge-rovva--success .badge-rovva__dot {
+  background: var(--rovva-success);
+}
+
+.badge-rovva--warning .badge-rovva__dot {
+  background: var(--rovva-warning);
+}
+
+.data-table-card__header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--rovva-border);
+}
+
+.data-table-card__header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--rovva-black);
+  margin: 0;
+}
+
+.occupancy-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.occupancy-bar {
+  width: 48px;
+  height: 6px;
+  background: #e5e2e1;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.occupancy-bar__fill {
+  height: 100%;
+  background: var(--rovva-highlight-dark);
+  border-radius: 9999px;
+}
+
+.report-charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.report-tables-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1199.98px) {
+  .report-charts-grid,
+  .report-tables-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.booking-status-card {
+  text-align: center;
+}
+
+.booking-status-card__total {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--rovva-black);
+}
+
+.booking-status-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.booking-status-legend__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.booking-status-legend__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.filter-bar__actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  flex-shrink: 0;
+}

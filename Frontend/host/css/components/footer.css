@@ -1,0 +1,129 @@
+.site-footer {
+  background: #fafafa;
+  margin-top: auto;
+}
+
+.site-footer__hero {
+  position: relative;
+  height: 352px;
+  background: var(--rovva-footer-bg);
+  overflow: hidden;
+}
+
+.site-footer__hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+}
+
+.site-footer__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--rovva-footer-blue);
+  opacity: 0.9;
+}
+
+.site-footer__hero-decor {
+  position: absolute;
+  left: -122px;
+  top: 45px;
+  width: 644px;
+  height: 259px;
+  border-radius: 129px;
+  object-fit: cover;
+}
+
+.site-footer__contact-card {
+  position: relative;
+  z-index: 1;
+  max-width: 1172px;
+  margin: 45px auto 0;
+  padding: 1.5rem 2rem;
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.site-footer__contact-logo {
+  width: 350px;
+  height: auto;
+  max-height: 112px;
+  object-fit: contain;
+}
+
+.site-footer__contact-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.site-footer__contact-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--rovva-black-blue);
+  margin-bottom: 1rem;
+}
+
+.site-footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--rovva-black);
+}
+
+.site-footer__contact-item i {
+  color: var(--rovva-black-blue);
+  margin-top: 0.125rem;
+}
+
+.site-footer__links {
+  padding: 1.5rem 2rem 3rem;
+  max-width: 1168px;
+  margin: 0 auto;
+}
+
+.site-footer__links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(216px, 1fr));
+  gap: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.site-footer__column-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--rovva-black-blue);
+  margin-bottom: 0.25rem;
+}
+
+.site-footer__column-link {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--rovva-black-blue);
+  line-height: 2;
+  transition: color 0.15s ease;
+}
+
+.site-footer__column-link:hover {
+  color: var(--rovva-highlight);
+}
+
+.site-footer__divider {
+  border: none;
+  border-top: 1px solid var(--rovva-border);
+  margin: 1.5rem 0;
+}
+
+.site-footer__copyright {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--rovva-black);
+  line-height: 2;
+}

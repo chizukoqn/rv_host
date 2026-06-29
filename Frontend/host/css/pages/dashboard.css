@@ -1,0 +1,124 @@
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+}
+
+@media (max-width: 1199.98px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  padding: 2rem;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 256px;
+  padding: 0 1rem;
+}
+
+.chart-bar {
+  flex: 1;
+  max-width: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar__fill {
+  width: 40px;
+  border-radius: 8px 8px 0 0;
+  background: var(--rovva-bg-blue);
+}
+
+.chart-bar__fill--active {
+  background: var(--rovva-highlight);
+}
+
+.chart-bar__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--rovva-text);
+}
+
+.notification-list__item {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.notification-list__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+.tip-card {
+  background: var(--rovva-highlight);
+  color: #fff;
+  border-radius: var(--rovva-radius-xl);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 10px -6px rgba(0, 62, 171, 0.2), 0 20px 25px -5px rgba(0, 62, 171, 0.2);
+}
+
+.tip-card__decor {
+  position: absolute;
+  right: -2rem;
+  bottom: -2rem;
+  opacity: 0.1;
+  transform: rotate(12deg);
+  font-size: 6rem;
+}
+
+.host-profile-card {
+  padding: 1.5rem;
+}
+
+.host-profile-card__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.host-profile-card__stat {
+  padding: 1rem;
+  text-align: center;
+}
+
+.host-profile-card__stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--rovva-black);
+  line-height: 1.2;
+}
+
+.host-profile-card__stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--rovva-text);
+}
+
+.recent-bookings__header {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid var(--rovva-text-muted);
+}

@@ -1,0 +1,29 @@
+:root {
+  --rovva-black-blue: #0f294d;
+  --rovva-highlight: #0058be;
+  --rovva-highlight-dark: #003eab;
+  --rovva-text: #424754;
+  --rovva-text-muted: rgba(66, 71, 84, 0.7);
+  --rovva-black: #191b23;
+  --rovva-error: #ba1a1a;
+  --rovva-success: #00714d;
+  --rovva-warning: #c2410c;
+  --rovva-bg-blue: rgba(216, 226, 255, 0.5);
+  --rovva-bg-green: #dcfce7;
+  --rovva-bg-red: #fee2e2;
+  --rovva-bg-orange: #ffedd5;
+  --rovva-border: #c3c6d6;
+  --rovva-border-light: rgba(88, 96, 108, 0.2);
+  --rovva-footer-blue: #2784f0;
+  --rovva-footer-bg: #5f6487;
+  --rovva-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --rovva-modal-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --rovva-header-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  --rovva-radius-sm: 8px;
+  --rovva-radius-md: 12px;
+  --rovva-radius-lg: 16px;
+  --rovva-radius-xl: 24px;
+  --rovva-font: "Inter", system-ui, -apple-system, sans-serif;
+  --rovva-max-width: 1440px;
+  --rovva-header-height: 84px;
+}
